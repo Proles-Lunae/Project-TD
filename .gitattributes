@@ -1,0 +1,107 @@
+# Let Git detect text files and normalise their line endings
+* text=auto
+
+[attr]lfs    filter=lfs diff=lfs merge=lfs -text
+[attr]unity  text eol=lf linguist-language=yaml
+
+# Code
+*.cs         text diff=csharp
+*.shader     text
+*.hlsl       text
+*.cginc      text
+*.compute    text
+*.uss        text diff=css
+*.uxml       text
+
+# Unity text assets (Unity writes these with LF)
+*.unity              unity
+*.prefab             unity
+*.meta               unity
+*.mat                unity
+*.anim               unity
+*.controller         unity
+*.overrideController unity
+*.playable           unity
+*.preset             unity
+*.mask               unity
+*.mixer              unity
+*.physicMaterial     unity
+*.physicsMaterial2D  unity
+*.renderTexture      unity
+*.spriteatlas        unity
+*.spriteatlasv2      unity
+*.terrainlayer       unity
+*.lighting           unity
+*.asmdef             text eol=lf linguist-language=json
+*.asmref             text eol=lf linguist-language=json
+*.inputactions       text eol=lf linguist-language=json
+*.shadergraph        text eol=lf linguist-language=json
+*.shadersubgraph     text eol=lf linguist-language=json
+
+# .asset files are usually text, but some (terrain, NavMesh) are binary even
+# with "Force Text", so Git has to check the content of each one
+*.asset              text=auto eol=lf
+
+# Large binary files, stored with Git LFS (https://git-lfs.com)
+# The [xX] spelling also matches upper-case extensions such as .PNG or .FBX
+LightingData.asset   lfs
+
+# Images
+*.[pP][nN][gG] lfs
+*.[jJ][pP][gG] lfs
+*.[jJ][pP][eE][gG] lfs
+*.[gG][iI][fF] lfs
+*.[pP][sS][dD] lfs
+*.[pP][sS][bB] lfs
+*.[tT][gG][aA] lfs
+*.[tT][iI][fF] lfs
+*.[tT][iI][fF][fF] lfs
+*.[bB][mM][pP] lfs
+*.[eE][xX][rR] lfs
+*.[hH][dD][rR] lfs
+*.[wW][eE][bB][pP] lfs
+*.[cC][uU][bB][eE][mM][aA][pP] lfs
+
+# 3D models
+*.[fF][bB][xX] lfs
+*.[oO][bB][jJ] lfs
+*.[bB][lL][eE][nN][dD] lfs
+*.[dD][aA][eE] lfs
+*.3[dD][sS] lfs
+*.[mM][aA][xX] lfs
+*.[mM][aA] lfs
+*.[mM][bB] lfs
+*.[cC]4[dD] lfs
+*.[sS][tT][lL] lfs
+*.[gG][lL][bB] lfs
+
+# Audio
+*.[wW][aA][vV] lfs
+*.[mM][pP]3 lfs
+*.[oO][gG][gG] lfs
+*.[aA][iI][fF] lfs
+*.[aA][iI][fF][fF] lfs
+*.[fF][lL][aA][cC] lfs
+
+# Video
+*.[mM][pP]4 lfs
+*.[mM][oO][vV] lfs
+*.[aA][vV][iI] lfs
+*.[wW][eE][bB][mM] lfs
+*.[wW][mM][vV] lfs
+
+# Fonts
+*.[tT][tT][fF] lfs
+*.[oO][tT][fF] lfs
+
+# Libraries and archives
+*.[dD][lL][lL] lfs
+*.[sS][oO] lfs
+*.[dD][yY][lL][iI][bB] lfs
+*.[aA] lfs
+*.[zZ][iI][pP] lfs
+*.7[zZ] lfs
+*.[rR][aA][rR] lfs
+
+# Documents
+*.[pP][dD][fF] lfs
